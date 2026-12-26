@@ -36,7 +36,7 @@ details.
 - [Configuration directory structure](directory-structure.md)
 - [HTTP status classes](http-status.md) and [media types](media-type.md)
 - [Array and utility APIs](arrdot.md), [strings](strings.md), [dates](date.md),
-  [files](file.md), [directories](dir.md), [conversion](convert.md), and
+  [XML](xml.md), [files](file.md), [directories](dir.md), [conversion](convert.md), and
   [closures](closure.md)
 - [Locks](lock.md), [traits](traits.md), [CLI wrapping](cli-wrapping.md),
   [route intervals](route-intervall.md), and [log rotation](logrotate.md)

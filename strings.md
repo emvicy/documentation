@@ -12,7 +12,7 @@
 - [isMarkup](#isMarkup)
 - [isUtf8](#isUtf8)
 - [isUuid4](#isUuid4)
-- [isXml](#isXml)
+- [XML helpers](xml.md)
 - [~~markdown~~](#markdown)
 - [parsedown](#parsedown)
 - [random](#random)
@@ -251,19 +251,14 @@ $bIsUuid4 = Strings::isUuid4('6c07e320-b33d-4ce0-9fae-96c59861d51f');
 
 ---
 
-## `isXml` <a id="isXml"></a>
+## XML validation <a id="isXml"></a>
 
-checks whether a param is a valid XML string.
+`Strings::isXml()` is not provided by the current `MVC\Strings` class. Use
+[`MVC\Xml::isValid()`](xml.md#isValid) to check whether a string is valid XML.
 
-~~~
-Strings::isXml(string $sString): bool
-~~~
-
-_Example_  
-~~~php
-// true
-$bIsUuid4 = Strings::isXml('<xml></xml>');
-~~~
+```php
+$bValidXml = \MVC\Xml::isValid('<root><item>value</item></root>');
+```
 
 ---
 
