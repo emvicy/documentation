@@ -19,10 +19,12 @@
 | Folder / File                                         | Meaning                                            |
 |-------------------------------------------------------|----------------------------------------------------|
 | 📁 [application](#application)                        | Emvicy Framework and libraries, temporary files     |    
-| 📁 [config](/2.x/configuration#Emvicy-config-folder)  | top config folder; gobal                           |  
+| 📁 [config](/3.x/configuration#Emvicy-config-folder)  | top config folder; gobal                           |
 | 📁 [modules](#modules-moduleName)                     | **&larr; in here you write your application code** |    
 | 📁 public                                             | any public files like `*.css`, `*.js`              | 
 | emvicy                                                | command line tool; helps to manage                 |  
+| composer.json                                         | project manifest; directs vendor output to `application/vendor` |
+| AGENTS.md                                             | repository development rules                       |
 
 ---
 
@@ -33,15 +35,16 @@
 |------------------|---------------------------------------------|
 | 📁 cache         | place for caching files                     |
 | 📁 init          | skeleton files and utilities                |
-| 📁 library       | Core Framework                              |  
+| 📁 library       | framework, application, module helpers and tests |
 | 📁 log           | default logfile directory                   |
 | 📁 pid           | default pid file directory                  |
 | 📁 session       | default SessionIDs directory                |
 | 📁 smartyPlugins | default smartyPlugin directory              |  
 | 📁 templates_c   | default home for compiled smarty templates  |  
-| 📁 vendor        | third party libraries installed by composer |
-| composer.json    | list of third party libraries to install    |  
-| composer.phar    | a standalone composer script                |  
+| 📁 vendor        | Composer dependencies; keep this under `application/` |
+| composer.json    | application Composer manifest               |
+| composer.lock    | locked application dependency versions      |
+| composer.phar    | Composer executable used by the installer   |
 
 
 <a id="modules-moduleName"></a>
@@ -70,7 +73,7 @@
 | 📁 _INSTALL                                 | place for files to install _(e.g. copy into `public` folder)_                                          |
 | 📁 [config](#modules-moduleName-etc-config) | Module's config files                                                                                  |
 | 📁 doc                                      | place for any further Module documentation                                                             |
-| 📁 event                                    | place for Event Listeners. See [Registering Event Listeners](/2.x/events#registering-event-listeners)  |
+| 📁 event                                    | place for Event Listeners. See [Registering Event Listeners](/3.x/events#registering-event-listeners)  |
 | 📁 policy                                   | Policy Rules                                                                                           |
 | 📁 routing                                  | Routing files                                                                                          |
 | 📁 smartyPlugins                            | Smarty template PlugIn files                                                                           |
@@ -82,8 +85,8 @@
 | Folder / File                                                     | Meaning                                                                                                                                                                       |
 |-------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 📁 {moduleName}                                                   |                                                                                                                                                                               |
-| └── 📁 [config](#modules-moduleName-etc-config-moduleName-config) | place for any further Module documentation                                                                                                                                    |
-| _mvc.php                                                          | further MVC configs (see [Module's config folder (overrides 1.)](/2.x/configuration#Modules-config-folder), and [Example](/2.x/configuration#Modules-config-folder-example))  |
+| └── 📁 [config](#modules-moduleName-etc-config-moduleName-config) | module environment configuration and Composer files                                                                                                                           |
+| _mvc.php                                                          | further MVC configs (see [Module's config folder (overrides 1.)](/3.x/configuration#Modules-config-folder), and [Example](/3.x/configuration#Modules-config-folder-example))  |
 
 
 <a id="modules-moduleName-etc-config-moduleName-config"></a>
@@ -98,9 +101,9 @@
 | _db.php              | Database Config                                                                                                                                              |
 | _function.php        | functions                                                                                                                                                    |
 | _menu.php            | Config for Menu building                                                                                                                                     |
-| _routeintervall.yaml | Config for [RouteIntervall](/2.x/route-intervall)                                                                                                            |
+| _routeintervall.yaml | Config for [RouteIntervall](/3.x/route-intervall)                                                                                                            |
 | _session.php         | Session Rules; Where to enable & disable Session                                                                                                             |
-| develop.php          | Module's environment config file. See [Example `/modules/Foo/etc/config/Foo/config/develop.php`](/2.x/configuration#Modules-environment-config-file-example) |
+| develop.php          | Module's environment config file. See [Example `/modules/Foo/etc/config/Foo/config/develop.php`](/3.x/configuration#Modules-environment-config-file-example) |
 
 
 <a id="modules-moduleName-templates"></a>
@@ -122,7 +125,7 @@ modules/{moduleName}/
 │           ├── index.tpl
 │           └── menu.tpl
 ~~~
-- You may find further Information in Topic [Frontend](/2.x/frontend)
+- You may find further Information in Topic [Frontend](/3.x/frontend)
 
 ---
 

@@ -1,7 +1,7 @@
 
 # Email
 
-a module for Emvicy2 (2.x) PHP Framework: https://github.com/emvicy/Emvicy/tree/2.x
+An optional Email module. Its README lists support for Emvicy 3.x; see the [module repository](https://github.com/emvicy/Email) for current setup details.
 
 Emails to be sent are processed via Queue.   
 Data type classes are available for composing emails and attachments, which simplify the declaration.
@@ -57,7 +57,7 @@ $aConfig['MODULE']['Email'] = array(
 
 ## Usage
 
-**somewhere in your Emvicy2 Controller or Model**
+**Somewhere in your Emvicy 3 controller or model**
 
 _create an Email Object and add job to Queue_
 ~~~php

@@ -63,7 +63,7 @@ _Example_
 $oDTFileinfo = File::info(__FILE__);
 ~~~
 
-_return Datatype object `$oDTFileinfo` (see [DTFileinfo](/2.x/datatype-classes#DTFileinfo))_  
+_return Datatype object `$oDTFileinfo` (see [DTFileinfo](/3.x/datatype-classes#DTFileinfo))_
 ~~~bash
  MVC\DataType\DTFileinfo {#91 ▼
   #dirname: "/var/www/html/modules/Foo/Controller"

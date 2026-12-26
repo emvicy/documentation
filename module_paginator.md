@@ -1,7 +1,7 @@
 
 # Paginator
 
-a Pagination module for Emvicy2 (2.x) PHP Framework: https://github.com/emvicy/Emvicy/tree/2.x
+An optional pagination module for Emvicy 3.x. The module checkout in this repository uses its `3.x` branch.
 
 ---
 
@@ -14,14 +14,14 @@ cd /var/www/html/modules/;
 
 _clone `Paginator`_
 ~~~bash
-git clone --branch 2.x https://github.com/emvicy/Paginator.git Paginator;
+git clone --branch 3.x https://github.com/emvicy/Paginator.git Paginator;
 ~~~
 
 ---
 
 ## Usage Examples
 
-**In your Emvicy2 Controller/method**
+**In your Emvicy3 Controller/method**
 
 _Request a subset of `oAppTableUser`_
 ~~~php
@@ -75,7 +75,7 @@ public function index(DTRequestIn $oDTRequestIn, DTRoute $oDTRoute)
 
 ---
 
-**In your Emvicy2 Template**
+**In your Emvicy 3 template**
 
 _full Template example_
 ~~~php

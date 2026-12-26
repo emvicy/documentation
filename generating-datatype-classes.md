@@ -29,8 +29,8 @@ _Example file `modules/Foo/etc/config/DataType/datatype.php`_
 <?php
 
 /**
- * @usage php emvicy datatype:all
- *        php emvicy datatype:module Foo 
+ * @usage php emvicy create:datatype:all
+ *        php emvicy create:datatype:module Foo
  *        Classes created by this script are placed into folder: `/modules/{module}/DataType/`
  */
 
@@ -174,15 +174,21 @@ create DataType class files for your module by executing this command:
 
 _creates datatype classes for module `Foo`_
 ~~~bash
-php emvicy datatype:module Foo
+ddev exec php emvicy create:datatype:module Foo
 ~~~
 
 create DataType class files for all modules by executing this command:
 
 _creates datatype classes for all modules_
 ~~~bash
-php emvicy datatype:all
+ddev exec php emvicy create:datatype:all
 ~~~
+
+The framework's own DataType source folder also contains generator scripts for
+development checks. `php ._datatype.php` writes generated classes to `.test`;
+`php ._datatype2.php` reverse-engineers configurations from existing classes
+and writes to `.test2`. These output folders keep those checks separate from the
+canonical DataType source files.
 
 ------------------------------------------------------------------------------------------------------------------------
 

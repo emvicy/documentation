@@ -1,7 +1,11 @@
 # Phormix
 
 a PHP HTML-Forms Checker and Validator module  
-for Emvicy2 PHP Framework: https://github.com/emvicy/Emvicy/tree/2.x
+An optional PHP HTML forms checker and validator module.
+
+The Phormix README in the checked-in module source still identifies Emvicy 2.x.
+Emvicy 3.x compatibility is not documented in this repository; verify it with
+the module maintainer before using this guide against an Emvicy 3.x project.
 
 ## Overview
 

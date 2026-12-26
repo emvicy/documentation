@@ -30,7 +30,7 @@ Find out more about Controllers, for example on <a href="https://en.wikipedia.or
 
 writing the Controller class
 
-- Place the Controller Class inside your module's Controller folder (see [/modules/{moduleName}/Controller/](/2.x/directory-structure#modules-moduleName)
+- Place the Controller Class inside your module's Controller folder (see [/modules/{moduleName}/Controller/](/3.x/directory-structure#modules-moduleName)
 - Use a Pascal Case Name (see <a href="https://wiki.c2.com/?PascalCase" target="_blank">wiki.c2.com/?PascalCase</a>) for the Class file
 - The Controller must have implement the interface `\MVC\MVCInterface\Controller`; therefore simply extend App\Controller: `class Index extends App\Controller { }` as it fullfills the required interface.
 
@@ -88,11 +88,11 @@ There are two DataType objects as Arguments sending to a Controller method by de
 
 `DTRequestIn $oDTRequestIn`    
 - this DataType Object represents the Incoming Request
-- see [DTRequestIn](/2.x/datatype-classes#DTRequestIn)
+- see [DTRequestIn](/3.x/datatype-classes#DTRequestIn)
 
 `DTRoute $oDTRoute`  
 - this DataType Object represents the Responsible Route
-- see [DTRoute](/2.x/datatype-classes#DTRoute)
+- see [DTRoute](/3.x/datatype-classes#DTRoute)
 
 _Example Usage of parameters_
 ~~~php

@@ -40,7 +40,7 @@ _Example standard setup with 1 Database_
 db.type=mysql
 db.host=127.0.0.1
 db.port=3306
-db.dbname=Emvicy2x
+db.dbname=Emvicy3x
 db.username=root
 db.password=
 ~~~
@@ -54,7 +54,7 @@ _Example setup with 2 Databases: 1 Master, 1 Slave; for read/write connections_
 dbMaster.type=mysql
 dbMaster.host=10.0.1.0
 dbMaster.port=3306
-dbMaster.dbname=Emvicy2x
+dbMaster.dbname=Emvicy3x
 dbMaster.username=root
 dbMaster.password=
 
@@ -62,7 +62,7 @@ dbMaster.password=
 db.type=mysql
 db.host=127.0.0.1
 db.port=3306
-db.dbname=Emvicy2x
+db.dbname=Emvicy3x
 db.username=root
 db.password=
 ~~~
@@ -76,7 +76,7 @@ db.password=
 ### Create DB Config
 
 In your main module's config environment folder edit your DB Config.
-(@see [/2.x/configuration#Modules-environment-config-file](/2.x/configuration#Modules-environment-config-file))
+(@see [/3.x/configuration#Modules-environment-config-file](/3.x/configuration#Modules-environment-config-file))
 
 The main config file resides in `_db.php`.
 
@@ -566,7 +566,7 @@ _update via SQL Statement_
 ~~~php
 DB::use()->oDbPDO->query("UPDATE `AppTableUser` SET `active` = '0' WHERE `email` = 'foo@example.com'");
 ~~~
-- see also: [Database Events](/2.x/events#database_events), and [Database - 3.8. SQL](#SQL)
+- see also: [Database Events](/3.x/events#database_events), and [Database - 3.8. SQL](#SQL)
 
 ---
 
@@ -863,7 +863,7 @@ DB::use()->getDocCommentValueOfProperty('oAppTableUser', '@var')
 #### multiple Databases 
 
 1. create a config for the database you want to add
-2. create a separate DB Collection Class e.g. `DB2` for the DB (see [2.3. Table Collection](/2.x/database#2-3))
+2. create a separate DB Collection Class e.g. `DB2` for the DB (see [2.3. Table Collection](/3.x/database#2-3))
 3. pass the config to the new `DB2::use()` method
 
 ⚠ remote DBs can only be accessed by PDO / native SQL
@@ -920,7 +920,7 @@ $aResult = DB2::use(Config::MODULE()['DB2'])
 <a id="Events"></a> 
 ## Events
 
-see [Database Events](/2.x/events#database_events)
+see [Database Events](/3.x/events#database_events)
 
 <a id="Logging_SQL"></a>
 
@@ -963,7 +963,7 @@ _`/modules/{MODULE}/etc/event/db.php`_
 
 **logging at database engine side**
 
-if you set `general_log` to `ON` iny your [DB Config](/2.x/database#2-1), the database logs each action into the logfile 
+if you set `general_log` to `ON` iny your [DB Config](/3.x/database#2-1), the database logs each action into the logfile
 specified in the var `MVC_LOG_FILE_DB_DIR`.
 
 ~~~php

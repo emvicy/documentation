@@ -1,6 +1,7 @@
 {
   "Getting started": {
     "Installation": "installation.md",
+    "Architecture": "architecture.md",
     "Creating a Module":"creating-a-module.md",
     "Configuration":"configuration.md",
     "Directory Structure":"directory-structure.md"
@@ -16,10 +17,12 @@
     "Request":"request.md",
     "Events":"events.md",
     "Database ⛁":"database.md",
+    "Schema Changes and Migrations":"migrations.md",
     "Queueing":"queueing.md",
     "Worker":"worker.md",
     "Process":"process.md",
     "Cron":"cron.md",
+    "Testing and PHPStan":"testing.md",
     "CLI Wrapping":"cli-wrapping.md",
     "Logging":"logging.md",
     "DataType": {

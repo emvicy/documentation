@@ -30,7 +30,7 @@ _usage_
 $oDTRequestIn = \MVC\Request::in();
 ~~~
 - As it gives you an object of DataType class `MVC\DataType\DTRequestIn`, you can access all key/values by getter and setter.
-- see [/2.x/datatype-classes#DTRequestIn](/2.x/datatype-classes#DTRequestIn)
+- see [/3.x/datatype-classes#DTRequestIn](/3.x/datatype-classes#DTRequestIn)
 
 _For example_  
 ~~~php
@@ -86,7 +86,7 @@ _Example Result of `$aHeader`_
     'X-Forwarded-Server' => '0d23c0701c03',
     'X-Forwarded-Proto' => 'https',
     'X-Forwarded-Port' => '443',
-    'X-Forwarded-Host' => 'emvicy2x.ddev.site',
+    'X-Forwarded-Host' => 'emvicy3x.ddev.site',
     'X-Forwarded-For' => '172.21.0.1',
     'Upgrade-Insecure-Requests' => '1',
     'Sec-Fetch-User' => '?1',
@@ -103,7 +103,7 @@ _Example Result of `$aHeader`_
     'Accept-Encoding' => 'gzip, deflate, br, zstd',
     'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
     'User-Agent' => 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36',
-    'Host' => 'emvicy2x.ddev.site',
+    'Host' => 'emvicy3x.ddev.site',
 ]
 ~~~
 
@@ -127,7 +127,7 @@ string(10) "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Geck
 
 _Example **PUT** Request_
 ~~~bash
-curl -X PUT https://emvicy2x.ddev.site/api/1.0/foo/bar/ -H "Content-Type: application/json" -d '{"key": "value"}'
+curl -X PUT https://emvicy3x.ddev.site/api/1.0/foo/bar/ -H "Content-Type: application/json" -d '{"key": "value"}'
 ~~~
 
 _Command_
@@ -150,7 +150,7 @@ _Example route_
 ~~~php
 \MVC\Route::get('/api/:id/:name/:address/*', '\Foo\Controller\Api::index');
 ~~~
-- _for more Information about setting up such routes, see [Routing with Path Params / Variables](/2.x/routing#path-params)_
+- _for more Information about setting up such routes, see [Routing with Path Params / Variables](/3.x/routing#path-params)_
 
 _Example Request_
 - `/api/1.0/foo/bar/what/else/`
@@ -208,7 +208,7 @@ _Example route_
 ~~~php
 \MVC\Route::get('/foo/*', '\Foo\Controller\Index::foo');
 ~~~
-- _see [Wildcard routing](/2.x/routing#wildcard-routing)_
+- _see [Wildcard routing](/3.x/routing#wildcard-routing)_
 
 _Example Request_
 - `/foo/bar/baz/`
@@ -231,7 +231,7 @@ bar/baz/
 <a id="Get-path-as-array"></a>
 **Get requested path as array**
 
-say the incoming Request is `https://emvicy2x.ddev.site/imprint/foo/bar/baz`
+say the incoming Request is `https://emvicy3x.ddev.site/imprint/foo/bar/baz`
 
 ~~~php
 $aPath = Request::in()->get_pathArray();
@@ -335,7 +335,7 @@ _Example Response `\MVC\DataType\DTResponse $oDTResponse`_
       'protocol_version' => 1.1,
       'success' => true,
       'redirects' => 0,
-      'url' => 'https://emvicy2x.ddev.site/api/',
+      'url' => 'https://emvicy3x.ddev.site/api/',
       'history' =>    array (
     ),
       'cookies' =>    array (

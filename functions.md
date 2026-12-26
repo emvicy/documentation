@@ -18,7 +18,7 @@
 ## `ct()` <a id="ct"></a>
 
 returns time passed from start until calling this method.  
-see [Debug::constructionTime()](/2.x/debug#constructionTime)
+see [Debug::constructionTime()](/3.x/debug#constructionTime)
 
 ---
 
@@ -32,7 +32,7 @@ displays the time passed from start until calling this method.
 
 shorthand for `Debug::display()` on userland.
 
-see [Debug::display()](/2.x/debug#display)
+see [Debug::display()](/3.x/debug#display)
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -62,7 +62,7 @@ shorthand for `Debug::info()` on userland.
 info(mixed $mData = '', string $sTitle = '')
 ~~~
 
-see [Debug::info()](/2.x/debug#info)
+see [Debug::info()](/3.x/debug#info)
 
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -77,7 +77,7 @@ reads environment key/values from a given file and stores them via putenv so tha
 
 loads all available configs.
 
-see also [Config files, -places and reading order](/2.x/configuration#Config-files-places-and-reading-order)
+see also [Config files, -places and reading order](/3.x/configuration#Config-files-places-and-reading-order)
 
 ---
 
@@ -197,7 +197,7 @@ pr(get_include_path(), ':');
 
 shorthand for `Debug::stop()` on userland.
 
-see [Debug::stop()](/2.x/debug#info)
+see [Debug::stop()](/3.x/debug#info)
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

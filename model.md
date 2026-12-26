@@ -30,7 +30,7 @@ There are no specific restrictions regarding a model class. For example, methods
 
 writing the Model class
 
-- Place the Model Class inside your module's Model folder (see [/modules/{moduleName}/Model/](/2.x/directory-structure#modules-moduleName)
+- Place the Model Class inside your module's Model folder (see [/modules/{moduleName}/Model/](/3.x/directory-structure#modules-moduleName)
 - Use a Pascal Case Name (see <a href="https://wiki.c2.com/?PascalCase" target="_blank">wiki.c2.com/?PascalCase</a>) for the Class file
 
 _Illustration: Module `Foo`, Model `Bar` with static method `doSomething`_

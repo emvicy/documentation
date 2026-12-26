@@ -1,122 +1,71 @@
 # Installation
 
-- [Get Emvicy](#get-emvicy)
-  - [Initialize](#initialize-emvicy-)
-  - [Run](#run-emvicy)
-- [Using `ddev`](#ddev)
-- [Requirements](#Requirements)
+Emvicy 3.x requires PHP 8.4 or newer and runs on Linux. The repository includes
+a DDEV configuration for local development; it uses PHP 8.6 at the time this
+documentation was updated. The Composer requirement (`>=8.4`) is the supported
+minimum.
 
----
+## Create an Emvicy 3.x project
 
-<a id="get-emvicy"></a>
-## Get Emvicy
+The root README provides the Composer project command:
 
-clone the `2.x` repository branch - this way you have the possibility to perform updates that are available for this branch (requires `git` to be installed).
-_command_  
-~~~bash
-git clone --branch 2.x https://github.com/Emvicy/Emvicy.git Emvicy_2.x;
-~~~
+```bash
+composer create-project emvicy/emvicy:3.x-dev Emvicy_3.x-dev
+cd Emvicy_3.x-dev
+```
 
-- alternatively get Emvicy `2.x` **branch head**: https://github.com/Emvicy/Emvicy/archive/refs/heads/2.x.zip
-- alternatively get the **latest stable** Emvicy Release of Emvicy from <a href="https://github.com/Emvicy/Emvicy/releases/latest" target="_blank">`https://github.com/Emvicy/Emvicy/releases/latest`</a> _(🛈 latest stable Releases may be relate on other branches than `2.x`)_
+The root `composer.json` directs the application dependencies to
+`application/vendor`. For a checkout or an environment where the project
+creation hook did not install dependencies, install them from the application
+Composer manifest:
 
----
+```bash
+composer install --working-dir=application
+```
 
-<a id="initialize-emvicy-"></a>
-### Initialize    
+Do not run Composer install in the repository root with a configuration that
+would create a root-level `vendor` directory. See [directory structure](directory-structure.md)
+and [configuration](configuration.md) for the two Composer manifests and
+application configuration paths.
 
-cd into the root folder of Emvicy and run `emvicy`
+## DDEV
 
-~~~bash
-cd Emvicy_2.x/; php emvicy;
-~~~
- 
-- A new Environment config file `/.env` will be created automatically containing `MVC_ENV=develop` (see [/2.x/configuration#Environment](/2.x/configuration#Environment)). 
-- The Auto-Installer begins to install all necessary files. (In case of errors, a text will prompt up showing details about what went wrong). This may take a moment.
+The checked-in `.ddev/config.yaml` sets `public` as the document root, PHP 8.6,
+Apache-FPM and MariaDB 10.11. Start the project with DDEV and use the project
+hostname shown by `ddev describe`:
 
-_Example output_  
-~~~bash
-setup checking
-• MVC_ENV is: develop
-• User/Group from /public/index.php: admin1(1000) / admin1(1000)
-• Installing required Main Application libraries via composer in Background with PID 84623. Please wait.
-.......Installation completed.
-~~~
+```bash
+ddev start
+ddev describe
+```
 
----
+Run project CLI commands inside the web container, for example:
 
-<a id="run-emvicy"></a>
-### Run 
+```bash
+ddev exec php emvicy
+```
 
-After that, start Emvicy's local development server.
+The project README's `php emvicy serve` example applies to a direct local PHP
+development server. With DDEV, open the DDEV URL instead of starting a second
+server with that command.
 
-~~~bash
+## Direct local PHP server
+
+After installing dependencies and creating a primary module, start the
+development server from the repository root:
+
+```bash
 php emvicy serve
-~~~
+```
 
-_Example output_  
-~~~bash
-admin1@erazer:/var/www/html$ php emvicy serve
-/usr/bin/php -S 127.0.0.1:1969 -t ./public/
---------------------------------------------------------------------------------
-[Sun Feb 2 13:24:12 2025] PHP 8.4.3 Development Server (http://127.0.0.1:1969) started
-~~~
+The CLI command serves `public/`; the default address is
+`http://127.0.0.1:1969`. See [creating a module](creating-a-module.md) before
+opening the application if no primary module is configured yet.
 
-
-Now you can call your application in your web browser at <a href="http://127.0.0.1:1969" target="_blank">`http://127.0.0.1:1969`</a>.
-
-_You should see this Frontend_  
-![Emvicy Installation](/doc/2.x/getting-started/emvicy-installation.png)
-
----
-
-<a id="ddev"></a>
-## Using `ddev`
-
-_🛈 This command installs Emvicy2 at the location where it gets called and configures and runs it as a `ddev` project._  
-~~~bash
-bash <(curl -s https://emvicy.com/Installers/Emvicy_2.x_ddev.sh);
-~~~
-- for more Information about this Installer see <a href="https://github.com/emvicy/Installers?tab=readme-ov-file#emvicy2ddev" target="_blank">github.com/emvicy/Installers?tab=readme-ov-file#emvicy2ddev</a>
-
-**disclaimer**  
-- I do not accept responsibility for any damage, errors or anything whatsoever caused by running or using this script.
-- You use this script at your own risk.
-
-Find out more about <a href="https://ddev.com/" target="_blank">ddev</a> and how to install.
-If you are not yet familiar with this great tool, I highly recommend that you take a look at it. It will make your development much easier.
-
----
-
-<a id="Requirements"></a>
 ## Requirements
 
-**Operating System**
-
-- Linux
-- binaries available: `sed, find, grep, mv, xargs, rm, ps`
-
-**PHP**
-
-- Version: `>=8.4`
-
-You also need some PHP-Extensions installed and PHP-functions enabled as listed below.
-
-_Example: how to install `PHP 8.5` with all required PHP Extensions on Ubuntu Linux_
-~~~bash
-sudo apt update
-sudo apt install php8.5
-sudo apt install php8.5-common php8.5-curl php8.5-mbstring php8.5-xml php8.5-zip php8.5-intl
-~~~
-
-_Required PHP Extensions_  
-
-| Required Extension                                                                                      | Package           |
-|--------------------------------------------------------------------------------------------------------|-------------------|
-| Core, ctype, date, fileinfo, filter, iconv, json, Phar, posix, Reflection, session, SPL, standard, PDO | `php8.5-common`   |
-| curl                                                                                                   | `php8.5-curl`     |
-| mbstring                                                                                               | `php8.5-mbstring` |
-| dom, SimpleXML                                                                                         | `php8.5-xml`      |
-| zip                                                                                                    | `php8.5-zip`      |
-| intl                                                                                                   | `php8.5-intl`     |
-
+The `application/composer.json` declares PHP `>=8.4` and required extensions,
+including ctype, curl, dom, fileinfo, filter, iconv, intl, json, libxml,
+mbstring, PDO, pcntl, Phar, posix, Reflection, session, SimpleXML, SPL and zip.
+The exact PHP extensions should be checked against that Composer manifest for
+the PHP environment being used.

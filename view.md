@@ -30,7 +30,7 @@ Find out more about Views, for example on <a href="https://en.wikipedia.org/wiki
 
 writing the View class
 
-- Place the View Class inside your module's View folder (see [/modules/{moduleName}/View/](/2.x/directory-structure#modules-moduleName)
+- Place the View Class inside your module's View folder (see [/modules/{moduleName}/View/](/3.x/directory-structure#modules-moduleName)
 - Use a Pascal Case Name (see <a href="https://wiki.c2.com/?PascalCase" target="_blank">wiki.c2.com/?PascalCase</a>) for the Class file
 - The Controller must extend `\App\View`
 
@@ -89,8 +89,8 @@ class Index extends View
 
 - Emvicy makes use of the Template Engine `Smarty` Version 4.
 - All Templates you define in your module's template folder.
-- Emvicy provides a standard set of template files if you create your module via `php emvicy` command (see: [Creating a Module](/2.x/creating-a-module)).
-- See the directory structure of the standard set of templates: [/2.x/directory-structure#modules-moduleName-templates](/2.x/directory-structure#modules-moduleName-templates)
+- Emvicy provides a standard set of template files if you create your module via `php emvicy` command (see: [Creating a Module](/3.x/creating-a-module)).
+- See the directory structure of the standard set of templates: [/3.x/directory-structure#modules-moduleName-templates](/3.x/directory-structure#modules-moduleName-templates)
 
 _Smarty_  
 For more Information about how to code templates with powerful Smarty Template Engine please visit the official Website <a href="https://www.smarty.net/" target="_blank">www.smarty.net</a>
@@ -134,8 +134,8 @@ In your template you can access that assigned variable this way:
 
 **autoAssign variables**
 
-If you created your module via Emvicy.phar (see: [Creating a Module](/2.x/creating-a-module)) or you added additional
-context information to your route by yourself, you can easily auto assign all [additional route infos](/2.x/routing#adding-additional-context-information-to-route):
+If you created your module with the `emvicy` CLI (see: [Creating a Module](/3.x/creating-a-module)) or you added additional
+context information to your route by yourself, you can easily auto assign all [additional route infos](/3.x/routing#adding-additional-context-information-to-route):
 
 _autoAssign variables to template (assuming module is `Foo`)_
 ~~~php

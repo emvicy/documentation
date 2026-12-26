@@ -43,14 +43,14 @@ class Bar implements \MVC\MVCInterface\InterfaceWorker
 }
 ~~~
 - the static method `work` is the one which gets called; so here in this method you write your worker logic.
-- the Argument `$oDTAppTableQueue` (see [`DTAppTableQueue`](/2.x/queueing#DTAppTableQueue)) contains the Job from the Queue.
+- the Argument `$oDTAppTableQueue` (see [`DTAppTableQueue`](/3.x/queueing#DTAppTableQueue)) contains the Job from the Queue.
 
 ------------------------------------------------------------------------------------------------------------------------
 
 <a id="Registering"></a>
 ## Registering a working class for a queue job
 
-The queue / worker config resides in the `_queue.php` config file in your module's [Module's config folder](/2.x/configuration#Modules-config-folder)
+The queue / worker config resides in the `_queue.php` config file in your module's [Module's config folder](/3.x/configuration#Modules-config-folder)
 
 Here you define which worker is responsible for which queue job keys.
 
@@ -107,7 +107,7 @@ _`etc/routing/service.php`_
 
 **method `\MVC\Worker::workerAutoRoute()`**
 
-this method automatically builds callable, unique `\MVC\Route` routes for each queue job key, which are defined in config - see previous section [Registering a working class for a queue job](/2.x/worker#Registering).  
+this method automatically builds callable, unique `\MVC\Route` routes for each queue job key, which are defined in config - see previous section [Registering a working class for a queue job](/3.x/worker#Registering).
 e.g.: the `\MVC\Route` Route `/~/queue/worker/Bar::do/*` is created for queue key `Bar::do`; so each queue key could be called with its own route.  
 The route Syntax is: `/~/queue/worker/{QUEUE KEY}/*`. Each created route points to `\App\Controller\Queue::workerAutoRouteResolve`
 
@@ -128,14 +128,14 @@ there are two other routes defined
 <a id="Worker-run"></a>
 ## Worker run
 
-runs (processes) the queue by calling the responsible workers according to configuration - see previous section [Registering a working class for a queue job](/2.x/worker#Registering).
+runs (processes) the queue by calling the responsible workers according to configuration - see previous section [Registering a working class for a queue job](/3.x/worker#Registering).
 
 🛈 all ways shown here are non-blocking.
 
 **call via cron job**
 
-- make sure the variable `$aConfig['MVC_QUEUE_RUN']` is added to the cron config. This variable contains the queue worker route (see [Queue-Config](/2.x/queueing#Queue-Config)).
-- see Section [Cron](/2.x/cron) for more Info
+- make sure the variable `$aConfig['MVC_QUEUE_RUN']` is added to the cron config. This variable contains the queue worker route (see [Queue-Config](/3.x/queueing#Queue-Config)).
+- see Section [Cron](/3.x/cron) for more Info
 
 **Explicit call by route**
 
@@ -144,7 +144,7 @@ cd public; \
 php index.php /~/queue/worker/run
 ~~~
 - If Queue config not changed, the route to call is `/~/queue/worker/run`. 
-- This route is saved to the variable `$aConfig['MVC_QUEUE_RUN']` (see [Queue-Config](/2.x/queueing#Queue-Config)). 
+- This route is saved to the variable `$aConfig['MVC_QUEUE_RUN']` (see [Queue-Config](/3.x/queueing#Queue-Config)).
 
 
 **Explicit call by emvicy cli tool**

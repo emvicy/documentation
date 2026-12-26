@@ -15,7 +15,7 @@
 
 _use the following command to create the primary module `Foo`_  
 ~~~bash
-php emvicy module:create Foo primary
+ddev exec php emvicy module:create Foo primary
 ~~~
 
 ---
@@ -25,7 +25,7 @@ php emvicy module:create Foo primary
 
 _use the following command to create the secondary module `Bar`_
 ~~~bash
-php emvicy module:create Bar secondary
+ddev exec php emvicy module:create Bar secondary
 ~~~
 
 <!--
@@ -38,7 +38,7 @@ php emvicy serve
 
 Call http://127.0.0.1:1969/ and you will see your created module frontend
 
-![Emvicy Creating a Module](/doc/2.x/getting-started/emvicy-creating-a-module.png)
+![Emvicy Creating a Module](/doc/3.x/getting-started/emvicy-creating-a-module.png)
 -->
 
 ---
@@ -46,8 +46,8 @@ Call http://127.0.0.1:1969/ and you will see your created module frontend
 <a id="how-it-works"></a>
 ## How it works
 
-There is a distinction between `primary` and `secondary` modules. You create a module by using `emvicy` on CLI. 
-The creation of the necessary environment config file (e.g. 'develop.php') during this module creation process depends on which `MVC_ENV` is set in `/.env` (see [/2.x/configuration#Environment](/2.x/configuration#Environment)).
+There is a distinction between `primary` and `secondary` modules. Create a module by using the `emvicy` CLI from the repository root. In a DDEV project, run it with `ddev exec`.
+The creation of the necessary environment config file (e.g. 'develop.php') during this module creation process depends on which `MVC_ENV` is set in `/.env` (see [/3.x/configuration#Environment](/3.x/configuration#Environment)).
 
 ---
 

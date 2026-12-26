@@ -1,7 +1,7 @@
 
 # Ws
 
-a WebSocket module for Emvicy2 (2.x) PHP Framework: https://github.com/emvicy/Emvicy/tree/2.x
+An optional WebSocket module. Its README lists support for Emvicy 3.x; see the [module repository](https://github.com/emvicy/Ws) for current setup details.
 
 ---
 

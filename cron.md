@@ -12,7 +12,7 @@
 <a id="Cron-config"></a>
 ## Cron config
 
-Edit the `_cron.php` file in the [configuration folder of your module](/2.x/configuration#Modules-config-folder).
+Edit the `_cron.php` file in the [configuration folder of your module](/3.x/configuration#Modules-config-folder).
 
 Add routes that are to be called recurrently.
 
@@ -65,7 +65,7 @@ _Example output_
 <a id="run-cron"></a>
 ## run cron
 
-all routes listed in the Cron config are called non-blocking via [Process::callRoute()](/2.x/process#callRoute)
+all routes listed in the Cron config are called non-blocking via [Process::callRoute()](/3.x/process#callRoute)
 
 _runs emvicy cron configuration_  
 ~~~bash
@@ -80,6 +80,6 @@ php emvicy cron:run
 _Example crontab_  
 ~~~bash
 #----------------------------------------
-# Emvicy 2.x
+# Emvicy 3.x
 * * * * * cd /var/www/html; /usr/bin/php emvicy cron:run > /dev/null 2>/dev/null;
 ~~~

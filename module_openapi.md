@@ -1,7 +1,7 @@
 
 # OpenApi
 
-a module for Emvicy2 (2.x) PHP Framework: https://github.com/emvicy/Emvicy/tree/2.x
+An optional OpenAPI module for Emvicy 3.x. See the [module repository](https://github.com/emvicy/OpenApi) for its current source and setup instructions.
 
 ---
 

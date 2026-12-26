@@ -2,15 +2,18 @@
 # DataType Classes
 
 - [`DTArrayObject`](#DTArrayObject)
+- [`DTCacheConfig`](#DTCacheConfig)
 - [`DTKeyValue`](#DTKeyValue)
 - [`DTClass`](#DTClass)
 - [`DTConfig`](#DTConfig)
 - [`DTConstant`](#DTConstant)
+- [`DTContainer`](#DTContainer)
 - [`DTCronTask`](#DTCronTask)
 - [`DTDBOption`](#DTDBOption)
 - [`DTDBSet`](#DTDBSet)
 - [`DTDBWhere`](#DTDBWhere)
 - [`DTDBWhereRelation`](#DTDBWhereRelation)
+- [`DTDateWeekInfo`](#DTDateWeekInfo)
 - [`DTEventContext`](#DTEventContext)
 - [`DTFileinfo`](#DTFileinfo)
 - [`DTFileUpload`](#DTFileUpload)
@@ -20,6 +23,7 @@
 - [`DTResponse`](#DTResponse)
 - [`DTRoute`](#DTRoute)
 - [`DTRoutingAdditional`](#DTRoutingAdditional)
+- [`DTValue`](#DTValue)
 
 all these classes resides in `\MVC\DataType\`
 
@@ -182,7 +186,7 @@ MVC\DataType\DTEventContext {#91 ▼
 ## `DTFileinfo`
 
 - This Class is used to store File Information.
-- An object of this class gets being returned by [File::info()](/2.x/file#info)
+- An object of this class gets being returned by [File::info()](/3.x/file#info)
 
 ~~~php
 /** @var \MVC\DataType\DTFileinfo $oDTFileinfo */
@@ -258,7 +262,7 @@ $oDTFileinfo = \MVC\File::info(__FILE__);
 ## `DTRequestIn`
 
 - This Class is used to store the current incoming Request Informations.
-- An object of this class gets being returned by `Request::in()` (see [/2.x/request#Request-in](/2.x/request#Request-in))
+- An object of this class gets being returned by `Request::in()` (see [/3.x/request#Request-in](/3.x/request#Request-in))
 
 ~~~php
 /** @var \MVC\DataType\DTRequestIn $oDTRequestIn */
@@ -293,12 +297,12 @@ _Example_
 ~~~
 \MVC\DataType\DTRequestIn::__set_state(array(
       'requestMethod' => 'GET',
-      'full' => 'https://emvicy2x.ddev.site/imprint/foo/bar/baz?a=b',
+      'full' => 'https://emvicy3x.ddev.site/imprint/foo/bar/baz?a=b',
       'protocol' => 'https://',
       'scheme' => 'https',
       'requestUri' => '/imprint/foo/bar/baz?a=b',
       'path' => '/imprint/foo/bar/baz',
-      'host' => 'emvicy2x.ddev.site',
+      'host' => 'emvicy3x.ddev.site',
       'pathArray' =>    array (
         0 => 'imprint',
         1 => 'foo',
@@ -317,7 +321,7 @@ _Example_
         'X-Forwarded-Server' => '0d23c0701c03',
         'X-Forwarded-Proto' => 'https',
         'X-Forwarded-Port' => '443',
-        'X-Forwarded-Host' => 'emvicy2x.ddev.site',
+        'X-Forwarded-Host' => 'emvicy3x.ddev.site',
         'X-Forwarded-For' => '172.21.0.1',
         'Upgrade-Insecure-Requests' => '1',
         'Sec-Fetch-User' => '?1',
@@ -334,7 +338,7 @@ _Example_
         'Accept-Encoding' => 'gzip, deflate, br, zstd',
         'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
         'User-Agent' => 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36',
-        'Host' => 'emvicy2x.ddev.site',
+        'Host' => 'emvicy3x.ddev.site',
     ),
       'input' => '',
       'ip' => '172.21.0.1',
@@ -389,7 +393,7 @@ _Example_
 ## `DTRoute`
 
 - This Class is used to store Route Information.
-- An object of this class gets being returned by `Route::getCurrent()` (see [/2.x/routing#Get-current-route](/2.x/routing#Get-current-route))
+- An object of this class gets being returned by `Route::getCurrent()` (see [/3.x/routing#Get-current-route](/3.x/routing#Get-current-route))
 
 ~~~php
 /** @var \MVC\DataType\DTRoute $oDTRoute */
@@ -493,3 +497,36 @@ _Example_
     ),
 ))
 ~~~
+
+------------------------------------------------------------------------------------------------------------------------
+
+<a id="DTCacheConfig"></a>
+## `DTCacheConfig`
+
+Cache configuration value object containing the cache-enabled flag, cache
+directory, expiry interval and binary command settings.
+
+------------------------------------------------------------------------------------------------------------------------
+
+<a id="DTContainer"></a>
+## `DTContainer`
+
+Container value object with an identifier, success state, message and data
+payload. The message property uses `MVC\ArrDot`.
+
+------------------------------------------------------------------------------------------------------------------------
+
+<a id="DTDateWeekInfo"></a>
+## `DTDateWeekInfo`
+
+Date range value object containing the year, week number, start and end dates,
+and start and end day labels.
+
+------------------------------------------------------------------------------------------------------------------------
+
+<a id="DTValue"></a>
+## `DTValue`
+
+Generic wrapper used by framework code and DataType constructors to pass a
+value through event hooks. The payload is available through `get_mValue()` and
+`set_mValue()`.

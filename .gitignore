@@ -1,7 +1,6 @@
 .bak
 .test
 .trash
-_push.sh
-_gitPush.sh
 *.sh
-
+_gitPull.sh
+_gitPull.sh

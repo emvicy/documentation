@@ -295,7 +295,7 @@ Process::deleteZombieFiles();
 <a id="destruct"></a>
 ## `destruct`
 
-this method is called at each event that matches the pattern `*.controller.*.__destruct`. See [Process Event Listener ](/2.x/process#Process-Event-Listener)
+this method is called at each event that matches the pattern `*.controller.*.__destruct`. See [Process Event Listener ](/3.x/process#Process-Event-Listener)
 
 _deletes pid-files on shutdown_
 ~~~php

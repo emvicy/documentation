@@ -13,7 +13,7 @@
 - [`expire`](#expire)
 - [Queue Config](#Queue-Config)
 
-🛈 This requires a [Database](/2.x/database) setup.
+🛈 This requires a [Database](/3.x/database) setup.
        
 ------------------------------------------------------------------------------------------------------------------------
 
