@@ -17,7 +17,6 @@
     "Request":"request.md",
     "Events":"events.md",
     "Database ⛁":"database.md",
-    "Schema Changes and Migrations":"migrations.md",
     "Queueing":"queueing.md",
     "Worker":"worker.md",
     "Process":"process.md",
