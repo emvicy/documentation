@@ -13,7 +13,7 @@
 
 _creates the Worker class `Bar` in the given module `Foo`_
 ~~~bash
-php emvicy worker:create Bar Foo 
+php emvicy make:worker Bar Foo 
 ~~~
 - creates the class `modules/Foo/Model/Worker/Bar.php` 
 
@@ -111,7 +111,7 @@ this method automatically builds callable, unique `\MVC\Route` routes for each q
 e.g.: the `\MVC\Route` Route `/~/queue/worker/Bar::do/*` is created for queue key `Bar::do`; so each queue key could be called with its own route.  
 The route Syntax is: `/~/queue/worker/{QUEUE KEY}/*`. Each created route points to `\App\Controller\Queue::workerAutoRouteResolve`
 
-_Example output of `php emvicy routes:list`_
+_Example output of `php emvicy list:routes`_
 
 | No  | Method  | Methods assigned | Route                           | Target                                           | Tag                         |
 |-----|---------|------------------|---------------------------------|--------------------------------------------------|-----------------------------|
@@ -150,5 +150,5 @@ php index.php /~/queue/worker/run
 **Explicit call by emvicy cli tool**
 
 ~~~bash
-php emvicy worker:run
+php emvicy run:worker
 ~~~

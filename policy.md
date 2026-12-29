@@ -36,7 +36,7 @@
 **create Policy class**
 
 ~~~bash
-php emvicy policy:create Index Foo
+php emvicy make:policy Index Foo
 ~~~
 - creates a Policy class `Index` in the module `Foo`
 
@@ -44,7 +44,7 @@ php emvicy policy:create Index Foo
 **list Policies**
 
 ~~~bash
-php emvicy policy:list
+php emvicy list:policy
 ~~~
 - list available Policy configurations in a markdown table
 

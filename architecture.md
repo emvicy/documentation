@@ -45,29 +45,14 @@ module has every directory.
 Global configuration is under `config`. Module configuration is under
 `modules/<Name>/etc/config`, with environment-specific files under
 `etc/config/<Name>/config`. The `.env` file supplies environment values such as
-`MVC_ENV` and secrets. See [configuration](configuration.md).
+`MVC_ENV` and secrets. See [configuration](/3.x/configuration).
 
 Composer manifests are split between the repository root and `application`.
 The root manifest sets Composer's vendor directory to `application/vendor`;
 the application manifest declares runtime libraries and development tools. The
 bootstrap loads that application autoloader and can load a separately
-configured Composer autoloader. See [installation](installation.md).
+configured Composer autoloader. See [installation](/3.x/installation).
 
 ## Tests and analysis
 
-### Emvicy Tests
-
-Core PHPUnit tests are under `application/library/Test`, split into `Unit` and
-`Feature`, and use `application/library/Test/phpunit.xml`. Module tests live
-under each module's `Test` directory. PHPStan uses the root `phpstan.neon`;
-see [testing](testing.md).
-
-You can call Emvicy's tests with `php emvicy check:test:emvicy`.
-
-### Module Tests
-
-Module tests live under each module's `Test` directory. PHPUnit tests are
-split into `Unit` and `Feature`, and use module's `modules/<Name>/Test/phpunit.xml`.
-
-You can call a module's tests with `php emvicy check:test:module <Name>`. 
-
+- see [testing](/3.x/testing)

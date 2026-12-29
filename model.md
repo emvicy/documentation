@@ -15,7 +15,7 @@
 
 _creates Model `Bar` in the given module `Foo`_
 ~~~bash
-php emvicy module:createModel Bar Foo
+php emvicy make:module:model Bar Foo
 ~~~
 - If module `Foo` does not exist, it will be created as a primary if possible, otherwise as a secondary one.
 

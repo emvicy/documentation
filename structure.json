@@ -21,12 +21,17 @@
     "Worker":"worker.md",
     "Process":"process.md",
     "Cron":"cron.md",
-    "Testing and PHPStan":"testing.md",
-    "CLI Wrapping":"cli-wrapping.md",
+    "CLI tooling": "cli-tooling.md",
     "Logging":"logging.md",
     "DataType": {
       "Generating Classes": "generating-datatype-classes.md",
       "Emvicy DataType Classes": "datatype-classes.md"
+    },
+    "Testing": {
+      "Testing and static analysis":"testing.md",
+      "PHP lint": "phplint.md",
+      "PHPStan": "phpstan.md",
+      "PHPUnit": "phpunit.md"
     }
   },
   "Tools": {
@@ -51,7 +56,6 @@
     "Menu": "menu.md",
     "Minify": "minify.md",
     "Registry": "registry.md",
-    "RouteIntervall": "route-intervall.md",
     "Session": "session.md",
     "Smarty PlugIns": "smarty-plugins.md",
     "Strings": "strings.md",

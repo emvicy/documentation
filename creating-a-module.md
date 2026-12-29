@@ -15,7 +15,7 @@
 
 _use the following command to create the primary module `Foo`_  
 ~~~bash
-ddev exec php emvicy module:create Foo primary
+php emvicy make:module Foo primary
 ~~~
 
 ---
@@ -25,7 +25,7 @@ ddev exec php emvicy module:create Foo primary
 
 _use the following command to create the secondary module `Bar`_
 ~~~bash
-ddev exec php emvicy module:create Bar secondary
+php emvicy make:module Bar secondary
 ~~~
 
 <!--

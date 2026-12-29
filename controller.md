@@ -17,7 +17,7 @@
 
 _creates controller `Bar` in the given module `Foo`_  
 ~~~bash
-php emvicy module:createController Bar Foo
+php emvicy make:module:controller Bar Foo
 ~~~
 - If module `Foo` does not exist, it will be created as a primary if possible, otherwise as a secondary one
 

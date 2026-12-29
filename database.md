@@ -5,9 +5,15 @@
 - [Creation](#Creation)
     - [Create DB Config](#Create_DB_Config)
       - [Read / Write Connections](#Connections)
+    - [Database](#Database)
+        - [createDatabase](#createDatabase)
     - [Table Class](#Table_Class)
-    - [Table Collection](#Table_Collection)
-    - [Let generate an openapi yaml schema file for data type classes](#openapi)
+        - [Table Collection](#Table_Collection)
+        - [Let generate an openapi yaml schema file for data type classes](#openapi)         
+- [Checks](#Checks)
+    - [databaseExists](#databaseExists)
+    - [isConnected](#isConnected)
+    - [tableExists](#tableExists)
 - [Usage](#Usage)
     - [create](#create)
     - [retrieve](#retrieve)
@@ -25,7 +31,7 @@
 - [Events](#Events)
     - [Logging SQL](#Logging_SQL)
 
----
+------------------------------------------------------------------------------------------------------------------------
 
 <a id="Credentials"></a>
 ## Credentials
@@ -181,12 +187,29 @@ $aConfig['MODULE']['Foo']['DB'] = array(
 
 ------------------------------------------------------------------------------------------------------------------------
 
+<a id="Database"></a>
+### Database
+
+<a id="createDatabase"></a>
+#### `createDatabase`
+
+~~~php
+\MVC\DB\Model\Db::createDatabase(array $aConfig);
+~~~
+- creates the database `$aConfig['db']['dbname']`
+- of type `$aConfig['db']['type']`
+- on host `$aConfig['db']['host']`
+- with username `$aConfig['db']['username']`
+- password `$aConfig['db']['password']`
+
+------------------------------------------------------------------------------------------------------------------------
+
 <a id="Table_Class"></a> 
 ### Table Class
 
 _creates DB Table `Bar` in the given module `Foo`._  
 ~~~bash
-php emvicy db:table Bar Foo
+php emvicy make:db:table Bar Foo
 ~~~
 - creates the Table `Bar` in `modules/Foo/Model/DB/Table/Bar.php`
 - creates the Trait `TraitBar` in `modules/Foo/Model/DB/Collection/TraitBar.php`
@@ -195,7 +218,7 @@ php emvicy db:table Bar Foo
 use this command to access the table directly:
 
 ~~~php
-\Foo\Model\DB\Table\Bar::init()
+\Foo\Model\DB\Table\Bar::use()
 ~~~
 
 _The created DB Table class file: `modules/Foo/Model/DB/Table/Bar.php`_
@@ -219,8 +242,7 @@ class Bar extends Db
      */
     protected $aField = array(
         'uuid'          => "varchar(36)     NOT NULL DEFAULT uuid() COMMENT 'uuid'",
-        "name"          => "varchar(255)    NOT NULL DEFAULT '' COMMENT 'Name'",
-        "description"   => "text            NOT NULL DEFAULT '' COMMENT 'Description'",
+        "description"   => "text            NOT NULL DEFAULT ''     COMMENT 'Description'",
     );
 
     /**
@@ -233,6 +255,17 @@ class Bar extends Db
             $this->aField,
             $aDbConfig
         );
+    }
+
+    #-------------------------------------------------------------------------------------------------------------------
+
+    /**
+     * @return void
+     * @throws \ReflectionException
+     */
+    public function seed()
+    {
+        ;
     }
 }
 ~~~
@@ -276,7 +309,7 @@ Combining table classes in a table collection class.
 
 _creates DB table collection class `DBAccount` in the given module `Foo` under `/Foo/Model/DB/Collection/`_  
 ~~~bash
-php emvicy db:tableCollection Account Foo
+php emvicy make:db:tableCollection Account Foo
 ~~~
 - the prefix `DB` is added to the class name if missing
 - in this example `Account` will become `DBAccount`
@@ -386,6 +419,33 @@ _example: `/modules/Foo/etc/event/db.php`_
 
 ------------------------------------------------------------------------------------------------------------------------
 
+<a id="Checks"></a>
+## Checks
+
+<a id="databaseExists"></a>
+### `databaseExists`
+
+~~~php
+Db::databaseExists(array $aConfig = []) : bool
+~~~
+
+<a id="isConnected"></a>
+### `isConnected`
+
+~~~php
+Db::isConnected(array $aConfig = []) : bool
+~~~
+
+<a id="tableExists"></a>
+### `tableExists`
+
+~~~php
+Db::tableExists(string $sTable = '') : bool
+~~~
+
+  
+------------------------------------------------------------------------------------------------------------------------
+
 <a id="Usage"></a>
 ## Usage
 
@@ -393,12 +453,12 @@ access your table classes and table collection classes from everywhere - even fr
 
 _Example: access a table class directly_  
 ~~~php
-\App\Table\User::init()
+\App\Table\User::use()
 ~~~
 
 _Example: access a table class via table collection_
 ~~~php
-\Foo\Model\Table\DB::use()->oAppTableUser
+\Foo\Model\DB\Collection\DB::use()->oAppTableUser
 ~~~
 
 
@@ -901,7 +961,7 @@ $aConfig['MODULE']['Foo']['DB2'] = array(
 
 _create a separate DB Collection Class e.g. `DB2` for the DB_  
 ~~~bash
-php emvicy db:tableCollection DB2 Foo
+php emvicy make:db:tableCollection DB2 Foo
 ~~~
 
 _pass the config to the new `DB2::use()` method_  

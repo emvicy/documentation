@@ -45,7 +45,7 @@ $aConfig['MODULE']['Foo']['cron'] = [
 
 _list cron configuration_  
 ~~~bash
-php emvicy cron:list
+php emvicy list:cron
 ~~~
 
 _Example output_  
@@ -69,7 +69,7 @@ all routes listed in the Cron config are called non-blocking via [Process::callR
 
 _runs emvicy cron configuration_  
 ~~~bash
-php emvicy cron:run
+php emvicy run:cron
 ~~~
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -81,5 +81,5 @@ _Example crontab_
 ~~~bash
 #----------------------------------------
 # Emvicy 3.x
-* * * * * cd /var/www/html; /usr/bin/php emvicy cron:run > /dev/null 2>/dev/null;
+* * * * * cd /var/www/html; /usr/bin/php emvicy run:cron > /dev/null 2>/dev/null;
 ~~~

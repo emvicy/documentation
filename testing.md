@@ -1,53 +1,21 @@
 # Testing and static analysis
 
-## Core PHPUnit suites
+To protect your application from vulnerabilities, Emvicy provides a comprehensive testing framework that includes PHPUnit and PHPStan. PHPUnit is used for unit and feature testing, while PHPStan is used for static analysis. By running these tests regularly, you can ensure that your application is secure and free from bugs.
 
-Core tests are in `application/library/Test/Feature` and
-`application/library/Test/Unit`. Their configuration is
-`application/library/Test/phpunit.xml`, which loads
-`application/init/util/loader.php` and defines the Feature and Unit suites.
+So a good approach is to run these tests regularly as part of your development workflow.
 
-Run the suites:
+**PHP lint**  
+- Emvicy provides easy linting of separate Modules or even the whole application.
+- For more Information see [PHP lint](/3.x/phplint).
 
-```bash
-php emvicy check:test:emvicy
-```
-- runs Emvicy PHPUnit self-tests && performs an update dry-run on all `composer.json` files (modules included). Add parameter json to Return: JSON {"bSuccess":bool,"aMessage":[]}}.
+**PHPStan**    
+- PHPStan for Emvicy Core uses the root `application/phpstan.neon`  
+- PHPStan for Module uses `modules/<Name>/etc/config/<Name>/config/phpstan.neon`;
+- For more Information see [PHPStan](/3.x/phpstan).
 
+**PHPUnit**
+- Core PHPUnit tests are under `application/library/Test`, split into `Unit` and `Feature`, and use `application/library/Test/phpunit.xml`.
+- Module tests live under each module's `Test` directory.
+- PHPUnit tests are split into `Unit` and `Feature`, and use module's `modules/<Name>/Test/phpunit.xml`.
+- For more Information see [PHPUnit](/3.x/phpunit).
 
-## Module tests
-
-The module skeleton provides a `Test/phpunit.xml` with Unit and Feature suites.
-Run a module's test configuration from the repository root, for example:
-
-```bash
-php emvicy check:test:module <Name>
-```
-- runs modules PHPUnit test in module `Foo`. Add parameter json to Return: JSON {"bSuccess":bool,"aMessage":[]}}.
-
-Check the selected module's configuration and bootstrap before relying on this
-example; module layouts can differ.
-
-## Module PHPStan
-
-```bash
-php emvicy check:phpstan:module <Name> <iLevel>
-```
-
-The module skeleton provides a separate PHPStan configuration under `modules/<Name>/etc/config/<Name>/config/phpstan.neon` with a default level `0`.
-
-~~~bash
-parameters:
-    level: 0
-    paths:
-        - ../../../../Controller
-        - ../../../../DataType
-        - ../../../../Model
-        - ../../../../Policy
-        - ../../../../Test
-        - ../../../../View
-    excludePaths:
-        analyse:
-            - ../vendor
-    tmpDir: /tmp/phpstan
-~~~

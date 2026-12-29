@@ -286,7 +286,7 @@ _Access the Variables_
 
 _lists available routes in a markdown table_  
 ~~~bash
-php emvicy routes:list
+php emvicy list:routes
 ~~~
 
 _Example Result_  
@@ -312,9 +312,9 @@ _Example Result_
 
 Available commands for the "routes" namespace:
 
-- routes:array  [rt] `php emvicy routes:array` => lists available routes as array/var_export
-- routes:json   [rtj] `php emvicy routes:json` => lists available routes in JSON format
-- routes:list   [rtl] `php emvicy routes:list` => lists available routes in a markdown table
+- `php emvicy list:routes array` => lists available routes as array/var_export
+- `php emvicy list:routes json` => lists available routes in JSON format
+- `php emvicy list:routes` => lists available routes in a markdown table
 
 ---
 
